@@ -1,13 +1,16 @@
 import type { Role } from "../types";
 import { useState, type SubmitEvent } from "react";
 import { useNavigate, Navigate } from "react-router";
+import { useAuth } from "../context/AuthContext";
 
-type LoginPageProps = {
-  role: Role | null;
-  login: (role: Role) => void;
-};
+// type LoginPageProps = {
+//   role: Role | null;
+//   login: (role: Role) => void;
+// };
 
-export function LoginPage({ role, login }: LoginPageProps) {
+export function LoginPage() {
+  const { role, login } = useAuth();
+
   const navigate = useNavigate();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");

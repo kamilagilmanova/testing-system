@@ -1,10 +1,10 @@
 import { useNavigate } from "react-router";
+import { useAuth } from "../context/AuthContext";
 
-type AdminPageProps = {
-  logout: () => void;
-};
 
-export function AdminPage({ logout }: AdminPageProps) {
+
+export function AdminPage() {
+  const { logout } = useAuth();
   const navigate = useNavigate();
 
   function handleLogout() {

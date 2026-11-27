@@ -4,6 +4,7 @@ import "./index.css";
 import App from "./App.tsx";
 import { Global, css } from "@emotion/react";
 import { BrowserRouter } from "react-router";
+import { AuthProvider } from "./context/AuthContext.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -27,7 +28,9 @@ createRoot(document.getElementById("root")!).render(
       `}
     ></Global>
     <BrowserRouter>
-      <App />
+      <AuthProvider>
+        <App />
+      </AuthProvider>
     </BrowserRouter>
   </StrictMode>,
 );

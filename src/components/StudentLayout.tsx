@@ -1,6 +1,7 @@
-import { Outlet, NavLink } from "react-router";
+import { Outlet, NavLink, useNavigate } from "react-router";
 import { Icon } from "../icons/icons";
 import styled from "@emotion/styled";
+import { useAuth } from "../context/AuthContext";
 
 const Shell = styled.div`
   min-height: 100vh;
@@ -60,7 +61,7 @@ const Nav = styled.nav`
   display: flex;
   flex-direction: column;
   gap: 10px;
-`
+`;
 
 const Main = styled.main`
   flex: 1;
@@ -69,23 +70,38 @@ const Main = styled.main`
 `;
 
 export function StudentLayout() {
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    logout();
+    navigate("/login", { replace: true });
+  }
+
   return (
     <Shell>
       <Sidebar>
         <Logo>ПАЗЛ &amp; [КОД]</Logo>
         <Nav>
           <StyledLink to="/student/tests">
-          <Icon name="tests"></Icon>
-          Тестирования</StyledLink>
+            <Icon name="tests"></Icon>
+            Тестирования
+          </StyledLink>
           <StyledLink to="/student/stats">
-          <Icon name="statistics"></Icon>
-          Статистика</StyledLink>
+            <Icon name="statistics"></Icon>
+            Статистика
+          </StyledLink>
           <StyledLink to="/student/profile">
-          <Icon name="profile"></Icon>
-          Профиль</StyledLink>
+            <Icon name="profile"></Icon>
+            Профиль
+          </StyledLink>
         </Nav>
       </Sidebar>
       <Main>
+        <button type="button" onClick={handleLogout}>
+          Выйти
+        </button>
+
         <Outlet />
       </Main>
     </Shell>
