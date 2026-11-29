@@ -69,6 +69,45 @@ const Main = styled.main`
   padding: 26px 36px;
 `;
 
+const TopBar = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+`;
+
+const LogoutButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  background-color: #ffffff;
+  color: #111318;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+
+  &:hover {
+    background-color: #f9fafb;
+    border-color: #b8c0cc;
+  }
+
+  &:active {
+    background-color: #f2f4f7;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #1672f7;
+    outline-offset: 2px;
+  }
+`;
+
 export function StudentLayout() {
   const { logout } = useAuth();
   const navigate = useNavigate();
@@ -98,10 +137,12 @@ export function StudentLayout() {
         </Nav>
       </Sidebar>
       <Main>
-        <button type="button" onClick={handleLogout}>
-          Выйти
-        </button>
-
+        <TopBar>
+          <LogoutButton type="button" onClick={handleLogout}>
+            <Icon name="logout" />
+            Выйти
+          </LogoutButton>
+        </TopBar>
         <Outlet />
       </Main>
     </Shell>
