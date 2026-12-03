@@ -1,7 +1,7 @@
 import { Route, Routes, Navigate } from "react-router";
 import { LoginPage } from "./pages/LoginPage";
+import { TestsPage } from "./pages/TestsPage";
 import {
-  TestsPage,
   StatsPage,
   ProfilePage,
   TestPage,
@@ -14,7 +14,7 @@ import { AdminPage, UserPage, TestManagementPage } from "./pages/AdminPage";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { useAuth } from "./context/AuthContext";
 
-function App() {  
+function App() {
   const { role } = useAuth();
   const homePath =
     role === "admin"
@@ -25,7 +25,6 @@ function App() {
 
   return (
     <Routes>
-      <Route path="/" element={<LoginPage />} />
       <Route path="/" element={<Navigate to={homePath} replace />} />
       <Route path="/login" element={<LoginPage />} />
       <Route element={<ProtectedRoute allowedRole="student" />}>
