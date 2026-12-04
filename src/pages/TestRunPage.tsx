@@ -1,0 +1,25 @@
+import { Link, useParams } from "react-router";
+import { TestHeader } from "../components/testRun/TestHeader";
+import { TestForm } from "../components/testRun/TestForm";
+import { testRuns } from "../data/testRun";
+
+export function TestRunPage() {
+  const { testId } = useParams();
+  const test = testRuns.find((item) => item.id === Number(testId));
+
+  if (!test) {
+    return (
+      <>
+        <h1>Тестирование не найдено</h1>
+        <Link to="/student/tests">К списку тестирований</Link>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <TestHeader title={test.title} description={test.description} />
+      <TestForm questions={test.questions} />
+    </>
+  );
+}

@@ -11,6 +11,7 @@ import { StudentLayout } from "./components/StudentLayout";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { AdminLayout } from "./components/AdminLayout";
 import { AdminPage, UserPage, TestManagementPage } from "./pages/AdminPage";
+import { TestRunPage } from "./pages/TestRunPage";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { useAuth } from "./context/AuthContext";
 
@@ -31,7 +32,7 @@ function App() {
         <Route path="/student" element={<StudentLayout />}>
           <Route index element={<Navigate to="tests" replace />} />
           <Route path="tests" element={<TestsPage />} />
-          <Route path="tests/:testId" element={<TestPage />} />
+          <Route path="tests/:testId" element={<TestRunPage />} />
           <Route path="stats" element={<StatsPage />} />
           <Route path="stats/:statId" element={<StatPage />} />
           <Route path="profile" element={<ProfilePage />} />
