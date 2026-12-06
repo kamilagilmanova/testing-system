@@ -2,23 +2,30 @@ import { Outlet, NavLink, useNavigate } from "react-router";
 import { Icon } from "../icons/icons";
 import styled from "@emotion/styled";
 import { useAuth } from "../context/AuthContext";
+import { useTheme, type Theme } from "../context/ThemeContext";
 
-const Shell = styled.div`
+const Shell = styled.div<{ themeMode: Theme }>`
   min-height: 100vh;
   display: flex;
-  background-color: #fafafa;
+  background-color: ${({ themeMode }) =>
+    themeMode === "dark" ? "#111318" : "#fafafa"};
+  color: ${({ themeMode }) => (themeMode === "dark" ? "#f3f4f6" : "#111318")};
 
   @media (max-width: 600px) {
     flex-direction: column;
   }
 `;
 
-const Sidebar = styled.aside`
+const Sidebar = styled.aside<{ themeMode: Theme }>`
   width: 240px;
   flex-shrink: 0;
   min-height: 100vh;
   padding: 27px 16px;
-  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  background-color: ${({ themeMode }) =>
+    themeMode === "dark" ? "#191d24" : "#fff"};
+  color: ${({ themeMode }) => (themeMode === "dark" ? "#f3f4f6" : "#111318")};
   border-radius: 0 12px 12px 0;
 
   @media (max-width: 600px) {
@@ -36,7 +43,7 @@ const Logo = styled.h2`
   letter-spacing: -1px;
 `;
 
-const StyledLink = styled(NavLink)`
+const StyledLink = styled(NavLink)<{ themeMode: Theme }>`
   height: 44px;
   display: flex;
   align-items: center;
@@ -44,8 +51,13 @@ const StyledLink = styled(NavLink)`
   padding: 0 12px;
   border-radius: 10px;
   text-decoration: none;
-  color: #111318;
+  color: ${({ themeMode }) => (themeMode === "dark" ? "#e5e7eb" : "#111318")};
   font-size: 14px;
+
+  &:hover {
+    background-color: ${({ themeMode }) =>
+      themeMode === "dark" ? "#242a34" : "#f3f4f6"};
+  }
 
   &.active {
     background-color: #e7f4ff;
@@ -63,10 +75,45 @@ const Nav = styled.nav`
   gap: 10px;
 `;
 
-const Main = styled.main`
+const ThemeToggleButton = styled.button<{ themeMode: Theme }>`
+  margin-top: 16px;
+  height: 40px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 10px;
+  border: 1px solid
+    ${({ themeMode }) => (themeMode === "dark" ? "#333a47" : "#d0d5dd")};
+  background-color: ${({ themeMode }) =>
+    themeMode === "dark" ? "#232832" : "#ffffff"};
+  color: ${({ themeMode }) => (themeMode === "dark" ? "#f3f4f6" : "#111318")};
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+
+  &:hover {
+    background-color: ${({ themeMode }) =>
+      themeMode === "dark" ? "#2c323f" : "#f9fafb"};
+  }
+
+  &:focus-visible {
+    outline: 2px solid #1672f7;
+    outline-offset: 2px;
+  }
+`;
+
+const Main = styled.main<{ themeMode: Theme }>`
   flex: 1;
   min-width: 0;
   padding: 26px 36px;
+  background-color: ${({ themeMode }) =>
+    themeMode === "dark" ? "#111318" : "#fafafa"};
+  color: ${({ themeMode }) => (themeMode === "dark" ? "#f3f4f6" : "#111318")};
 `;
 
 const TopBar = styled.div`
@@ -110,6 +157,7 @@ const LogoutButton = styled.button`
 
 export function StudentLayout() {
   const { logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
 
   function handleLogout() {
@@ -118,25 +166,33 @@ export function StudentLayout() {
   }
 
   return (
-    <Shell>
-      <Sidebar>
+    <Shell themeMode={theme}>
+      <Sidebar themeMode={theme}>
         <Logo>ПАЗЛ &amp; [КОД]</Logo>
         <Nav>
-          <StyledLink to="/student/tests">
+          <StyledLink to="/student/tests" themeMode={theme}>
             <Icon name="tests"></Icon>
             Тестирования
           </StyledLink>
-          <StyledLink to="/student/stats">
+          <StyledLink to="/student/stats" themeMode={theme}>
             <Icon name="statistics"></Icon>
             Статистика
           </StyledLink>
-          <StyledLink to="/student/profile">
+          <StyledLink to="/student/profile" themeMode={theme}>
             <Icon name="profile"></Icon>
             Профиль
           </StyledLink>
         </Nav>
+        <ThemeToggleButton
+          type="button"
+          themeMode={theme}
+          onClick={toggleTheme}
+        >
+          {theme === "light" ? "Тёмная тема" : "Светлая тема"}
+        </ThemeToggleButton>
       </Sidebar>
-      <Main>
+
+      <Main themeMode={theme}>
         <TopBar>
           <LogoutButton type="button" onClick={handleLogout}>
             <Icon name="logout" />

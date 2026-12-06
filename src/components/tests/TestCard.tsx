@@ -1,31 +1,36 @@
 import styled from "@emotion/styled";
 import { Link } from "react-router";
 import type { TestItem } from "../../types";
+import { useTheme, type Theme } from "../../context/ThemeContext";
 
-const Card = styled.article`
+const Card = styled.article<{ themeMode: Theme }>`
   position: relative;
   display: flex;
   flex-direction: column;
   min-height: 286px;
   padding: 32px 22px 15px;
-  border: 1px solid #dce1e5;
+  border: 1px solid
+    ${({ themeMode }) => (themeMode === "dark" ? "#2e3542" : "#dce1e5")};
   border-radius: 13px;
-  background: white;
+  background: ${({ themeMode }) =>
+    themeMode === "dark" ? "#191d24" : "white"};
 `;
 
-const Title = styled.h2`
+const Title = styled.h2<{ themeMode: Theme }>`
   margin: 0 0 10px;
   padding-right: 90px;
   font-size: 24px;
   letter-spacing: -0.6px;
+  color: ${({ themeMode }) => (themeMode === "dark" ? "#f3f4f6" : "#111318")};
 `;
 
-const Description = styled.p`
+const Description = styled.p<{ themeMode: Theme }>`
   max-width: 530px;
   margin: 0 0 12px;
   padding-right: 45px;
   font-size: 13px;
   line-height: 1.8;
+  color: ${({ themeMode }) => (themeMode === "dark" ? "#b8c0cc" : "#111318")};
 `;
 
 const Row = styled.div`
@@ -34,6 +39,7 @@ const Row = styled.div`
   gap: 6px;
   margin-bottom: 10px;
 `;
+
 const Tag = styled.span`
   padding: 5px 11px;
   border: 1px solid #b8d5ff;
@@ -52,6 +58,7 @@ const Deadline = styled.span`
   color: white;
   font-size: 13px;
 `;
+
 const Duration = styled.span`
   display: inline-flex;
   gap: 6px;
@@ -121,20 +128,21 @@ const Completed = styled.span`
 `;
 
 export function TestCard({ test }: { test: TestItem }) {
+  const { theme } = useTheme();
   const date = new Date(test.deadline + "T00:00:00").toLocaleDateString(
     "ru-RU",
   );
 
   return (
-    <Card>
+    <Card themeMode={theme}>
       {test.score !== null && (
         <Ribbon aria-label={"Результат " + test.score + " из " + test.maxScore}>
           {test.score}
           <span>/{test.maxScore}</span>
         </Ribbon>
       )}
-      <Title>{test.title}</Title>
-      <Description>{test.description}</Description>
+      <Title themeMode={theme}>{test.title}</Title>
+      <Description themeMode={theme}>{test.description}</Description>
       <Row>
         {[test.organization, test.direction, test.course, ...test.tags].map(
           (tag) => (
