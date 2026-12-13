@@ -21,3 +21,28 @@ export type TestRun = {
   questions: Question[];
 };
 
+export type ChoiceAnswerProps = {
+  questionId: string;
+  type: "single" | "multiple";
+  options: QuestionOption[];
+};
+
+export type AnswerOptionProps = {
+  type: "radio" | "checkbox";
+  name: string;
+  value: string;
+  text: string;
+};
+
+export type TextAnswerProps = {
+  questionId: string;
+};
+
+export type TestAnswer = {
+  questionId: string;
+  values: string[];
+};
+
+export type TestTimerProps = {
+  time: string;
+};

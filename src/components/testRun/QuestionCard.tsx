@@ -1,12 +1,14 @@
 import styled from "@emotion/styled";
 import type { Question } from "../../types/testRun";
+import { ChoiceAnswer } from "./ChoiceAnswer";
+import { TextAnswer } from "./TextAnswer";
 
 type QuestionCardProps = {
   question: Question;
   number: number;
 };
 
-const Card = styled.section`
+const Card = styled.fieldset`
   min-width: 0;
   padding: 18px;
   border: 1px solid #e6e8eb;
@@ -19,6 +21,15 @@ const Card = styled.section`
     font-size: 21px;
     line-height: 1.4;
     overflow-wrap: anywhere;
+  }
+
+  legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    top: -1px;
+    left: -1px;
+    overflow: hidden;
   }
 `;
 
@@ -55,16 +66,29 @@ const labels = {
 export function QuestionCard({ question, number }: QuestionCardProps) {
   return (
     <Card>
+      <legend>
+        Вопрос {number}: {question.type}
+      </legend>
       <Meta>
         <span>№{number}</span>
         <span>{labels[question.type]}</span>
         <span>Баллы: {question.points}</span>
       </Meta>
 
-      <h2>{question.title}</h2>
+      <h2 id={"title-" + question.id}>{question.title}</h2>
 
       {question.description && (
         <Description>{question.description}</Description>
+      )}
+
+      {question.type === "text" ? (
+        <TextAnswer questionId={question.id} />
+      ) : (
+        <ChoiceAnswer
+          questionId={question.id}
+          type={question.type}
+          options={question.options ?? []}
+        />
       )}
     </Card>
   );
