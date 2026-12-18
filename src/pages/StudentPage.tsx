@@ -36,9 +36,7 @@ export function StatPage() {
     </>
   );
 }
-export function ProfilePage() {
-  return <h1>Профиль</h1>;
-}
+
 export function AcademicPerfomance() {
   return <h1>Успеваемость</h1>;
 }

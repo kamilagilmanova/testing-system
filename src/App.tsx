@@ -3,8 +3,6 @@ import { LoginPage } from "./pages/LoginPage";
 import { TestsPage } from "./pages/TestsPage";
 import {
   StatsPage,
-  ProfilePage,
-  TestPage,
   StatPage,
 } from "./pages/StudentPage";
 import { StudentLayout } from "./components/StudentLayout";
@@ -14,6 +12,8 @@ import { AdminPage, UserPage, TestManagementPage } from "./pages/AdminPage";
 import { TestRunPage } from "./pages/TestRunPage";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { useAuth } from "./context/AuthContext";
+import { TestResultPage } from "./pages/TestResultPage";
+import { ProfilePage } from "./pages/ProfilePage";
 
 function App() {
   const { role } = useAuth();
@@ -33,6 +33,7 @@ function App() {
           <Route index element={<Navigate to="tests" replace />} />
           <Route path="tests" element={<TestsPage />} />
           <Route path="tests/:testId" element={<TestRunPage />} />
+          <Route path="tests/:testId/result" element={<TestResultPage />} />
           <Route path="stats" element={<StatsPage />} />
           <Route path="stats/:statId" element={<StatPage />} />
           <Route path="profile" element={<ProfilePage />} />

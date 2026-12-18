@@ -19,7 +19,7 @@ export function TestRunPage() {
   return (
     <>
       <TestHeader title={test.title} description={test.description} />
-      <TestForm questions={test.questions} />
+      <TestForm key={test.id} test={test} />
     </>
   );
 }

@@ -12,6 +12,7 @@ export type Question = {
   description?: string;
   points: number;
   options?: QuestionOption[];
+  correctAnswers: string[];
 };
 
 export type TestRun = {
@@ -45,4 +46,10 @@ export type TestAnswer = {
 
 export type TestTimerProps = {
   time: string;
+};
+
+export type TestResult = {
+  testId: number;
+  score: number;
+  maxScore: number;
 };

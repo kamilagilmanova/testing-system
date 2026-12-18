@@ -1,16 +1,18 @@
 import styled from "@emotion/styled";
 import { QuestionList } from "./QuestionList";
-import type { Question } from "../../types/testRun";
+import type { TestRun } from "../../types/testRun";
 import { TestSubmit } from "./TestSubmit";
 import type { SubmitEvent } from "react";
 import {
   collectAnswers,
   countUnansweredQuestion,
+  calculateResult,
 } from "../../utils/TestAnswer";
 import { useState } from "react";
+import { useNavigate } from "react-router";
 
 type TestFormProps = {
-  questions: Question[];
+  test: TestRun;
 };
 
 const Form = styled.form`
@@ -23,28 +25,32 @@ const Warning = styled.p`
   line-height: 1.5;
 `;
 
-
-
-export function TestForm({ questions }: TestFormProps) {
+export function TestForm({ test }: TestFormProps) {
+  const navigate = useNavigate();
   const [warn, setWarn] = useState(false);
+
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const answers = collectAnswers(event.currentTarget, questions);
+    const answers = collectAnswers(event.currentTarget, test.questions);
 
     const unansweredCount = countUnansweredQuestion(answers);
     if (unansweredCount > 0 && !warn) {
       setWarn(true);
       return;
     }
+    const result = calculateResult(test, answers);
 
-    console.log(answers);
+    navigate("/student/tests/" + test.id + "/result", {
+      replace: true,
+      state: {result},
+    });
   }
 
   return (
     <Form onSubmit={handleSubmit} noValidate onChange={() => setWarn(false)}>
-      <QuestionList questions={questions} />
-      <TestSubmit text={warn? "Отправить с пропусками" : "Отправить"} />
+      <QuestionList questions={test.questions} />
+      <TestSubmit text={warn ? "Отправить с пропусками" : "Отправить"} />
 
       {warn && (
         <Warning>

@@ -41,6 +41,7 @@ const Logo = styled.h2`
   font-size: 24px;
   font-weight: 800;
   letter-spacing: -1px;
+  margin-top: 0;
 `;
 
 const StyledLink = styled(NavLink)<{ themeMode: Theme }>`
